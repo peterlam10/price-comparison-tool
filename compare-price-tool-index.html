@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="香港專用多網站比價工具，一鍵打開各大購物網站比較價格">
+    <meta name="keywords" content="香港,比價,購物,價格比較,網購">
+    <title>香港比價工具 | 一鍵比價8大購物網站</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Gochi+Hand&family=Patrick+Hand&family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6b8cbc;
+            --accent-color: #ff8c61;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.12);
+            --border-radius: 16px;
+            --border-radius-small: 10px;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Comic Neue', cursive;
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(74, 111, 165, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 85% 30%, rgba(255, 140, 97, 0.05) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            border: 3px dashed var(--primary-color);
+        }
+        
+        h1 {
+            font-family: 'Gochi Hand', cursive;
+            font-size: 3.8rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background-color: rgba(255, 140, 97, 0.2);
+            z-index: -1;
+            border-radius: 4px;
+        }
+        
+        .subtitle {
+            font-family: 'Indie Flower', cursive;
+            font-size: 1.6rem;
+            color: var(--secondary-color);
+            max-width: 700px;
+            margin: 0 auto 10px;
+        }
+        
+        .search-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--light-color);
+        }
+        
+        .search-section h2 {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 15px;
+        }
+        
+        #searchInput {
+            flex: 1;
+            padding: 18px 22px;
+            font-size: 18px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius-small);
+            transition: all 0.3s;
+            font-family: 'Comic Neue', cursive;
+            background-color: #f9f9f9;
+        }
+        
+        #searchInput:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(255, 140, 97, 0.2);
+        }
+        
+        #searchBtn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0 35px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: var(--border-radius-small);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Comic Neue', cursive;
+            letter-spacing: 1px;
+        }
+        
+        #searchBtn:hover {
+            background-color: #ff7a4a;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .stores-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--light-color);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .section-header h2 {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+        }
+        
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+        
+        .store-item {
+            display: flex;
+            align-items: center;
+            padding: 18px;
+            background-color: #f9f9f9;
+            border-radius: var(--border-radius-small);
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .store-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent-color);
+        }
+        
+        .store-item.selected {
+            border-color: var(--accent-color);
+            background-color: rgba(255, 140, 97, 0.05);
+        }
+        
+        .store-checkbox {
+            margin-right: 15px;
+            transform: scale(1.4);
+            cursor: pointer;
+            accent-color: var(--accent-color);
+        }
+        
+        .store-logo {
+            width: 40px;
+            height: 40px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: white;
+            padding: 5px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .store-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .store-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--dark-color);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .action-btn {
+            padding: 18px 30px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: var(--border-radius-small);
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 240px;
+            font-family: 'Comic Neue', cursive;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .primary-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .primary-btn:hover {
+            background-color: #3d5c8a;
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .secondary-btn {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .secondary-btn:hover {
+            background-color: #5a7ca9;
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .share-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--light-color);
+            text-align: center;
+        }
+        
+        .share-section h3 {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn {
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: var(--border-radius-small);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Comic Neue', cursive;
+        }
+        
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+        }
+        
+        .facebook-btn {
+            background-color: #1877F2;
+            color: white;
+        }
+        
+        .link-btn {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .instructions {
+            background-color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--light-color);
+        }
+        
+        .instructions h3 {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .instructions ol {
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            position: relative;
+        }
+        
+        .instructions li::before {
+            content: "✏️";
+            position: absolute;
+            left: -30px;
+            top: 2px;
+        }
+        
+        .instructions strong {
+            color: var(--accent-color);
+        }
+        
+        .deploy-help {
+            background-color: #fff9e6;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 2px dashed var(--accent-color);
+        }
+        
+        .deploy-help h3 {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+        
+        .deploy-help p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .deploy-help ol {
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .status {
+            margin: 20px 0;
+            padding: 18px;
+            border-radius: var(--border-radius-small);
+            text-align: center;
+            font-weight: 700;
+            display: none;
+            font-size: 1.1rem;
+            border-left: 5px solid var(--accent-color);
+            background-color: #f8f9fa;
+        }
+        
+        .status.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .status.success {
+            border-left-color: #28a745;
+            background-color: rgba(40, 167, 69, 0.1);
+            color: #155724;
+        }
+        
+        .status.info {
+            border-left-color: var(--primary-color);
+            background-color: rgba(74, 111, 165, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .status.warning {
+            border-left-color: #ffc107;
+            background-color: rgba(255, 193, 7, 0.1);
+            color: #856404;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #6c757d;
+            font-size: 0.95rem;
+            border-top: 2px dashed #dee2e6;
+            margin-top: 30px;
+        }
+        
+        .counter {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+        
+        .select-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .select-btn {
+            padding: 10px 20px;
+            background-color: #f1f3f4;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius-small);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+            font-family: 'Comic Neue', cursive;
+        }
+        
+        .select-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 35px;
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: var(--shadow-hover);
+            position: relative;
+            border: 3px solid var(--accent-color);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .search-box {
+                flex-direction: column;
+            }
+            
+            #searchBtn {
+                padding: 18px;
+                width: 100%;
+            }
+            
+            .store-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-btn {
+                min-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+            }
+            
+            .share-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .select-buttons {
+                width: 100%;
+            }
+            
+            .select-btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>香港比價小幫手</h1>
+            <p class="subtitle">一鍵打開8大購物網站，輕鬆比較商品價格</p>
+        </header>
+        
+        <div class="search-section">
+            <h2>1. 輸入想找的商品</h2>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="例如：iPhone 15、空氣清新機、藍牙耳機...">
+                <button id="searchBtn">🔍 開始比價</button>
+            </div>
+        </div>
+        
+        <div class="stores-section">
+            <div class="section-header">
+                <h2>2. 選擇購物網站 <span id="selectedCount" class="counter">8</span></h2>
+                <div class="select-buttons">
+                    <button id="selectAllBtn" class="select-btn">全選</button>
+                    <button id="clearAllBtn" class="select-btn">全不選</button>
+                </div>
+            </div>
+            <div class="store-grid" id="storeGrid">
+                <!-- 商店選項會由JavaScript動態生成 -->
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button id="openAllBtn" class="primary-btn action-btn">
+                📂 開啟所有選擇的網站
+            </button>
+            <button id="openOneByOneBtn" class="secondary-btn action-btn">
+                ⏳ 逐個開啟 (間隔2秒)
+            </button>
+        </div>
+        
+        <div id="status" class="status info">請輸入產品名稱並選擇購物網站</div>
+        
+        <div class="share-section">
+            <h3>分享給朋友一起使用</h3>
+            <p style="margin-bottom: 20px; color: #666;">覺得好用嗎？分享給朋友一起聰明比價！</p>
+            <div class="share-buttons">
+                <button id="whatsappShare" class="share-btn whatsapp-btn">
+                    💬 WhatsApp
+                </button>
+                <button id="facebookShare" class="share-btn facebook-btn">
+                    👍 Facebook
+                </button>
+                <button id="copyLink" class="share-btn link-btn">
+                    🔗 複製連結
+                </button>
+            </div>
+        </div>
+        
+        <div class="deploy-help">
+            <h3>如何讓朋友也能使用這個工具？</h3>
+            <p>您目前的連結是本地檔案連結，朋友無法訪問。以下是三種簡單方法讓朋友也能使用：</p>
+            <ol>
+                <li><strong>使用免費網頁托管服務</strong>：將這個HTML檔案上傳到免費服務如GitHub Pages、Netlify或Vercel</li>
+                <li><strong>使用Google Drive分享</strong>：將HTML檔案上傳到Google Drive，然後分享連結</li>
+                <li><strong>使用臨時檔案分享服務</strong>：如Pastebin或傳送檔案給朋友</li>
+            </ol>
+            <p>最簡單的方法是使用 <strong>GitHub Pages</strong>：</p>
+            <ol>
+                <li>註冊GitHub帳號（免費）</li>
+                <li>建立一個新的儲存庫（Repository）</li>
+                <li>上傳這個HTML檔案，重新命名為 <code>index.html</code></li>
+                <li>到儲存庫設定中啟用GitHub Pages</li>
+                <li>幾分鐘後，您會獲得一個網址如：<code>https://您的帳號.github.io/儲存庫名稱/</code></li>
+                <li>將這個網址分享給朋友即可！</li>
+            </ol>
+        </div>
+        
+        <div class="instructions">
+            <h3>使用說明</h3>
+            <ol>
+                <li>在搜尋框輸入您想比價的商品名稱（支援中文、英文）</li>
+                <li>選擇您想要搜尋的購物網站（預設已全選8個網站）</li>
+                <li>點擊「開啟所有選擇的網站」按鈕，所有選擇的購物網站將會在新分頁中開啟</li>
+                <li>或者點擊「逐個開啟」按鈕，網站將以每2秒一個的速度依序開啟</li>
+                <li>在不同網站的頁面中手動比較價格和產品資訊，找到最划算的選擇</li>
+                <li>使用分享功能將這個實用工具分享給朋友</li>
+            </ol>
+            <p><strong>注意：</strong>請允許瀏覽器彈出視窗以便正常開啟網站。</p>
+        </div>
+        
+        <footer>
+            <p>© 2025 香港比價工具 | 專為香港用戶設計 | 此工具僅用於開啟購物網站</p>
+            <p style="margin-top: 10px;">💡 溫馨提示：比較價格後，記得留意運費、稅項和賣家信譽</p>
+        </footer>
+    </div>
+
+    <!-- Modal for link copy confirmation -->
+    <div id="linkCopyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 style="font-family: 'Patrick Hand', cursive; font-size: 2.2rem; color: var(--primary-color); margin-bottom: 20px;">連結已複製！</h3>
+            <p style="font-size: 1.2rem; margin-bottom: 25px;">網站連結已複製到剪貼簿，您可以貼上分享給朋友了！</p>
+            <p style="font-size: 1rem; color: #666; margin-bottom: 25px;">💡 記得要先將網站上傳到網路才能讓朋友訪問</p>
+            <button id="closeModalBtn" style="background-color: var(--accent-color); color: white; padding: 12px 30px; border: none; border-radius: var(--border-radius-small); font-size: 1.1rem; cursor: pointer; font-family: 'Comic Neue', cursive; font-weight: 700;">確定</button>
+        </div>
+    </div>
+
+    <script>
+        // 香港常用購物網站列表 - 使用真實品牌Logo
+        const shoppingStores = [
+            { 
+                id: 'amazon', 
+                name: 'Amazon', 
+                url: 'https://www.amazon.com/s?k={query}', 
+                logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg',
+                description: '全球最大網上零售商'
+            },
+            { 
+                id: 'ebay', 
+                name: 'eBay', 
+                url: 'https://www.ebay.com/sch/i.html?_nkw={query}', 
+                logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/1/1b/EBay_logo.svg',
+                description: '全球知名拍賣購物網站'
+            },
+            { 
+                id: 'hktvmall', 
+                name: 'HKTVmall', 
+                url: 'https://www.hktvmall.com/hktv/zh/search?keyword={query}', 
+                logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/3/3e/HKTVmall_logo.svg',
+                description: '香港電視網上購物平台'
+            },
+            { 
+                id: 'yoho', 
+                name: '友和 YOHO', 
+                url: 'https://www.yohohongkong.com/search/?q={query}', 
+                logoUrl: 'https://www.yohohongkong.com/static/version1697620322/frontend/Yoho/hk/en_US/images/logo.png',
+                description: '香港電子產品專門店'
+            },
+            { 
+                id: 'taobao', 
+                name: '淘寶', 
+                url: 'https://s.taobao.com/search?q={query}', 
+                logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4f/Taobao_logo.svg',
+                description: '中國最大網購平台'
+            },
+            { 
+                id: 'jd', 
+                name: '京東', 
+                url: 'https://search.jd.com/Search?keyword={query}&enc=utf-8', 
+                logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/9/96/JD.com_logo.svg',
+                description: '中國正品電商平台'
+            },
+            { 
+                id: 'pinduoduo', 
+                name: '拼多多', 
+                url: 'https://mobile.pinduoduo.com/search_result.html?search_key={query}', 
+                logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/0e/Pinduoduo_logo.svg',
+                description: '中國團購電商平台'
+            },
+            { 
+                id: 'carousell', 
+                name: 'Carousell', 
+                url: 'https://www.carousell.com.hk/search/{query}', 
+                logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/8/8a/Carousell_logo.png',
+                description: '香港二手買賣平台'
+            }
+        ];
+
+        // DOM 元素
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const storeGrid = document.getElementById('storeGrid');
+        const selectAllBtn = document.getElementById('selectAllBtn');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        const openAllBtn = document.getElementById('openAllBtn');
+        const openOneByOneBtn = document.getElementById('openOneByOneBtn');
+        const statusDiv = document.getElementById('status');
+        const selectedCount = document.getElementById('selectedCount');
+        const whatsappShareBtn = document.getElementById('whatsappShare');
+        const facebookShareBtn = document.getElementById('facebookShare');
+        const copyLinkBtn = document.getElementById('copyLink');
+        const linkCopyModal = document.getElementById('linkCopyModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const closeModalSpan = document.querySelector('.close-modal');
+
+        // 更新選擇計數
+        function updateSelectedCount() {
+            const selected = document.querySelectorAll('.store-checkbox:checked').length;
+            selectedCount.textContent = selected;
+        }
+
+        // 初始化商店選擇介面
+        function initStoreGrid() {
+            storeGrid.innerHTML = '';
+            shoppingStores.forEach(store => {
+                const storeItem = document.createElement('div');
+                storeItem.className = 'store-item selected';
+                storeItem.dataset.storeId = store.id;
+                storeItem.title = store.description;
+                
+                // 建立Logo圖片元素
+                const logoImg = document.createElement('img');
+                logoImg.src = store.logoUrl;
+                logoImg.alt = `${store.name} Logo`;
+                logoImg.onerror = function() {
+                    // 如果圖片載入失敗，使用文字代替
+                    this.style.display = 'none';
+                    this.parentElement.innerHTML = `<span style="font-weight: bold; color: var(--primary-color); font-size: 1.2rem;">${store.name.charAt(0)}</span>`;
+                };
+                
+                const logoDiv = document.createElement('div');
+                logoDiv.className = 'store-logo';
+                logoDiv.appendChild(logoImg);
+                
+                storeItem.innerHTML = `
+                    <input type="checkbox" class="store-checkbox" id="store-${store.id}" checked>
+                `;
+                
+                storeItem.appendChild(logoDiv);
+                
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'store-name';
+                nameSpan.textContent = store.name;
+                storeItem.appendChild(nameSpan);
+                
+                // 點擊商店項目時切換選擇狀態
+                storeItem.addEventListener('click', function(e) {
+                    if (e.target.type !== 'checkbox' && e.target.tagName !== 'IMG') {
+                        const checkbox = this.querySelector('.store-checkbox');
+                        checkbox.checked = !checkbox.checked;
+                        updateStoreSelection();
+                        updateSelectedCount();
+                    }
+                });
+                
+                // 點擊核取方框時更新狀態
+                const checkbox = storeItem.querySelector('.store-checkbox');
+                checkbox.addEventListener('change', function() {
+                    updateStoreSelection();
+                    updateSelectedCount();
+                });
+                
+                storeGrid.appendChild(storeItem);
+            });
+            
+            updateStoreSelection();
+            updateSelectedCount();
+        }
+
+        // 更新商店選擇狀態
+        function updateStoreSelection() {
+            const storeItems = document.querySelectorAll('.store-item');
+            storeItems.forEach(item => {
+                const checkbox = item.querySelector('.store-checkbox');
+                if (checkbox.checked) {
+                    item.classList.add('selected');
+                } else {
+                    item.classList.remove('selected');
+                }
+            });
+            
+            const allChecked = document.querySelectorAll('.store-checkbox:checked').length === shoppingStores.length;
+            
+            if (allChecked) {
+                selectAllBtn.textContent = '全不選';
+            } else {
+                selectAllBtn.textContent = '全選';
+            }
+        }
+
+        // 取得選擇的商店
+        function getSelectedStores() {
+            const selectedIds = [];
+            document.querySelectorAll('.store-checkbox:checked').forEach(checkbox => {
+                selectedIds.push(checkbox.id.replace('store-', ''));
+            });
+            
+            return shoppingStores.filter(store => selectedIds.includes(store.id));
+        }
+
+        // 取得搜尋查詢
+        function getSearchQuery() {
+            return searchInput.value.trim();
+        }
+
+        // 顯示狀態訊息
+        function showStatus(message, type) {
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type} show`;
+            
+            // 如果是成功訊息，5秒後自動隱藏
+            if (type === 'success') {
+                setTimeout(() => {
+                    statusDiv.classList.remove('show');
+                }, 5000);
+            }
+        }
+
+        // 開啟網站的函數
+        function openStore(store, query) {
+            const encodedQuery = encodeURIComponent(query);
+            const url = store.url.replace('{query}', encodedQuery);
+            window.open(url, '_blank');
+        }
+
+        // 開啟所有選擇的網站
+        function openAllStores() {
+            const query = getSearchQuery();
+            if (!query) {
+                showStatus('請輸入商品名稱', 'warning');
+                searchInput.focus();
+                return;
+            }
+            
+            const selectedStores = getSelectedStores();
+            if (selectedStores.length === 0) {
+                showStatus('請選擇至少一個購物網站', 'warning');
+                return;
+            }
+            
+            showStatus(`正在開啟 ${selectedStores.length} 個網站...`, 'info');
+            
+            // 開啟所有選擇的網站
+            selectedStores.forEach(store => {
+                openStore(store, query);
+            });
+            
+            showStatus(`✅ 已開啟 ${selectedStores.length} 個網站搜尋「${query}」，請查看瀏覽器新分頁`, 'success');
+        }
+
+        // 逐個開啟網站 (間隔2秒)
+        function openStoresOneByOne() {
+            const query = getSearchQuery();
+            if (!query) {
+                showStatus('請輸入商品名稱', 'warning');
+                searchInput.focus();
+                return;
+            }
+            
+            const selectedStores = getSelectedStores();
+            if (selectedStores.length === 0) {
+                showStatus('請選擇至少一個購物網站', 'warning');
+                return;
+            }
+            
+            showStatus('準備逐個開啟網站...', 'info');
+            
+            let index = 0;
+            const openNextStore = () => {
+                if (index < selectedStores.length) {
+                    const store = selectedStores[index];
+                    showStatus(`正在開啟 ${store.name} (${index + 1}/${selectedStores.length})...`, 'info');
+                    openStore(store, query);
+                    index++;
+                    
+                    if (index < selectedStores.length) {
+                        setTimeout(openNextStore, 2000); // 2秒間隔
+                    } else {
+                        showStatus(`✅ 已逐個開啟 ${selectedStores.length} 個網站搜尋「${query}」`, 'success');
+                    }
+                }
+            };
+            
+            openNextStore();
+        }
+
+        // 分享功能
+        function shareOnWhatsApp() {
+            const text = `試下用呢個香港比價工具，一鍵打開8個購物網站比較價格！\n\n使用教學：\n1. 輸入商品名稱\n2. 選擇購物網站\n3. 一鍵開啟所有網站\n4. 比較價格\n\n`;
+            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+        
+        function shareOnFacebook() {
+            const text = `香港比價工具 - 一鍵比較8大購物網站價格`;
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+        
+        function copyToClipboard() {
+            // 提醒用戶需要先上傳到網路
+            const currentUrl = window.location.href;
+            let message = "網站連結已複製到剪貼簿！\n\n";
+            
+            if (currentUrl.startsWith('file://')) {
+                message += "⚠️ 注意：您目前使用的是本地檔案連結，朋友無法訪問。\n請先將此HTML檔案上傳到網路（如GitHub Pages）後再分享連結。";
+            } else {
+                message += "您可以將此連結分享給朋友使用。";
+            }
+            
+            navigator.clipboard.writeText(currentUrl).then(() => {
+                // 顯示確認模態框
+                const modalContent = document.querySelector('.modal-content p');
+                modalContent.textContent = message;
+                linkCopyModal.style.display = 'flex';
+            }).catch(err => {
+                console.error('複製失敗: ', err);
+                showStatus('複製失敗，請手動複製網址', 'warning');
+            });
+        }
+
+        // 事件監聽器
+        searchBtn.addEventListener('click', openAllStores);
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                openAllStores();
+            }
+        });
+        
+        openAllBtn.addEventListener('click', openAllStores);
+        openOneByOneBtn.addEventListener('click', openStoresOneByOne);
+        
+        selectAllBtn.addEventListener('click', function() {
+            const allChecked = document.querySelectorAll('.store-checkbox:checked').length === shoppingStores.length;
+            document.querySelectorAll('.store-checkbox').forEach(checkbox => {
+                checkbox.checked = !allChecked;
+            });
+            updateStoreSelection();
+            updateSelectedCount();
+        });
+        
+        clearAllBtn.addEventListener('click', function() {
+            document.querySelectorAll('.store-checkbox').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            updateStoreSelection();
+            updateSelectedCount();
+        });
+        
+        // 分享按鈕事件
+        whatsappShareBtn.addEventListener('click', shareOnWhatsApp);
+        facebookShareBtn.addEventListener('click', shareOnFacebook);
+        copyLinkBtn.addEventListener('click', copyToClipboard);
+        
+        // 模態框關閉事件
+        closeModalBtn.addEventListener('click', () => {
+            linkCopyModal.style.display = 'none';
+        });
+        
+        closeModalSpan.addEventListener('click', () => {
+            linkCopyModal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', (event) => {
+            if (event.target === linkCopyModal) {
+                linkCopyModal.style.display = 'none';
+            }
+        });
+
+        // 頁面載入時初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initStoreGrid();
+            // 預設輸入範例
+            searchInput.value = '無線耳機';
+            searchInput.focus();
+            searchInput.select();
+            
+            // 顯示初始狀態
+            showStatus('請輸入商品名稱並選擇購物網站，然後點擊按鈕開啟網站', 'info');
+        });
+    </script>
+</body>
+</html>
